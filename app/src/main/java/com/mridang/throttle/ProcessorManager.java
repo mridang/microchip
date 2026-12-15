@@ -24,7 +24,7 @@ public class ProcessorManager {
      */
     private long lngPreviousIdle = 0L;
 
-    public ProcessorManager() {
+    protected ProcessorManager() {
         try {
             rafProcessor = new RandomAccessFile("/proc/stat", "r");
         } catch (FileNotFoundException e) {
@@ -37,7 +37,7 @@ public class ProcessorManager {
      * this by reading the /proc/stat file and specifically the of the first CPU row as are only
      * concerned with the cumulative processor utilization.
      */
-    public double getUsage() {
+    public float getUsage() {
         try {
             rafProcessor.seek(0);
             String strLine = rafProcessor.readLine();

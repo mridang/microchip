@@ -45,7 +45,7 @@ public class NotificationHandler extends Handler {
     /**
      * Simple constructor to initialize the initial value of the previous
      */
-    public NotificationHandler(Context ctxContext, Builder notBuilder) {
+    public NotificationHandler(Context ctxContext) {
         this.mgrActivity = (ActivityManager) ctxContext.getSystemService(Context.ACTIVITY_SERVICE);
         this.mgrNotifications = (NotificationManager) ctxContext.getSystemService(Context.NOTIFICATION_SERVICE);
         this.mgrProcessor = new ProcessorManager();
@@ -77,7 +77,7 @@ public class NotificationHandler extends Handler {
         mgrNotifications.notify(HardwareService.ID, notBuilder.build());
     }
 
-    public void destroy() {
+    public boolean destroy() {
         mgrProcessor.destroy();
         mgrFrequency.destroy();
     }

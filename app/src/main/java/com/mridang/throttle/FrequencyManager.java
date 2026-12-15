@@ -29,7 +29,7 @@ public class FrequencyManager {
      *
      * @return The current CPU frequency
      */
-    public String getFrequency() {
+    public int getFrequency() {
         try {
             rafFrequency.seek(0);
             int hz = Integer.valueOf(rafFrequency.readLine());
